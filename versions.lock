@@ -34,13 +34,13 @@ com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava (1 c
 
 com.google.j2objc:j2objc-annotations:3.1 (1 constraints: b809f1a0)
 
-com.palantir.conjure.java:conjure-lib:8.100.0 (1 constraints: af1c65c1)
+com.palantir.conjure.java:conjure-lib:8.103.0 (1 constraints: b21c6ec1)
 
 com.palantir.conjure.java.api:errors:2.83.0 (1 constraints: 2510afa9)
 
-com.palantir.conjure.java.runtime:conjure-java-jackson-optimizations:8.51.0 (1 constraints: 841cc7a4)
+com.palantir.conjure.java.runtime:conjure-java-jackson-optimizations:8.52.0 (1 constraints: 851ccaa4)
 
-com.palantir.conjure.java.runtime:conjure-java-jackson-serialization:8.51.0 (1 constraints: 4005663b)
+com.palantir.conjure.java.runtime:conjure-java-jackson-serialization:8.52.0 (1 constraints: 4105693b)
 
 com.palantir.gradle.better-exec:better-exec:3.12.0 (1 constraints: 38053b3b)
 
@@ -60,7 +60,7 @@ com.palantir.gradle.utils:providers:0.30.0 (2 constraints: 62208a5c)
 
 com.palantir.gradle.utils:safe-exec-commandline:0.30.0 (1 constraints: 6e0dd831)
 
-com.palantir.ri:resource-identifier:2.26.0 (1 constraints: 2210a0a9)
+com.palantir.ri:resource-identifier:2.27.0 (1 constraints: 2310a3a9)
 
 com.palantir.safe-logging:logger:3.22.0 (4 constraints: f8497466)
 
@@ -68,15 +68,15 @@ com.palantir.safe-logging:logger-slf4j:3.22.0 (1 constraints: 320e9150)
 
 com.palantir.safe-logging:logger-spi:3.22.0 (2 constraints: 731e78b0)
 
-com.palantir.safe-logging:preconditions:3.22.0 (9 constraints: b0a555c7)
+com.palantir.safe-logging:preconditions:3.22.0 (9 constraints: b1a5ffc8)
 
-com.palantir.safe-logging:safe-logging:3.22.0 (9 constraints: ad9c5185)
+com.palantir.safe-logging:safe-logging:3.22.0 (9 constraints: ae9ce586)
 
 com.palantir.sls-packaging:gradle-recommended-product-dependencies:7.89.0 (1 constraints: 4a05843b)
 
 com.palantir.sls.versions:sls-versions:1.22.0 (2 constraints: b720a528)
 
-com.palantir.tokens:auth-tokens:4.13.0 (1 constraints: 20109fa9)
+com.palantir.tokens:auth-tokens:4.14.0 (1 constraints: 2110a2a9)
 
 com.palantir.tritium:tritium-ids:0.128.0 (1 constraints: fe0f9aa6)
 
