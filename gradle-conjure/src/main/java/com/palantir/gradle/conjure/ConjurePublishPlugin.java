@@ -16,6 +16,7 @@
 
 package com.palantir.gradle.conjure;
 
+import com.palantir.gradle.conjure.api.ConjurePublishExtension;
 import org.gradle.api.GradleException;
 import org.gradle.api.Plugin;
 import org.gradle.api.Project;
@@ -36,6 +37,10 @@ public final class ConjurePublishPlugin implements Plugin<Project> {
 
         TaskProvider<CompileIrTask> compileIr = getCompileIrTask(project);
 
+        ConjurePublishExtension extension =
+                project.getExtensions().create(ConjurePublishExtension.EXTENSION_NAME, ConjurePublishExtension.class);
+        extension.getIrFile().convention(compileIr.flatMap(CompileIrTask::getOutputIrFile));
+
         // Configure publishing
         project.getExtensions().configure(PublishingExtension.class, publishing -> {
             publishing.publications(publications -> {
@@ -43,10 +48,7 @@ public final class ConjurePublishPlugin implements Plugin<Project> {
                         "conjure",
                         MavenPublication.class,
                         mavenPublication -> mavenPublication.artifact(
-                                compileIr.flatMap(CompileIrTask::getOutputIrFile), mavenArtifact -> {
-                                    mavenArtifact.builtBy(compileIr);
-                                    mavenArtifact.setExtension("conjure.json");
-                                }));
+                                extension.getIrFile(), mavenArtifact -> mavenArtifact.setExtension("conjure.json")));
             });
         });
     }

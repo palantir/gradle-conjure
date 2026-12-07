@@ -92,6 +92,13 @@ generateNpmrc.password = "<password>" // System.env.<PASSWORD>
 ## com.palantir.conjure-publish
 To enable publishing of your API definition for external consumption, add the `com.palantir.conjure-publish` which applies `com.palantir.conjure` and also creates a new `"conjure"` publication.
 
+The publication contains the output of `compileIr`. To publish a different IR file, for example one produced by a task that transforms the IR, set `conjurePublish.irFile` from that task's output so that publishing runs the task:
+
+```gradle
+conjurePublish {
+    irFile = tasks.named('transformIr').flatMap { it.outputFile }
+}
+```
 
 ## com.palantir.conjure-local
 

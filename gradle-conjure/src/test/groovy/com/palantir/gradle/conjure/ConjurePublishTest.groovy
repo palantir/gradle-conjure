@@ -77,11 +77,42 @@ class ConjurePublishTest extends ConfigurationCacheSpec implements FileExists {
         '''.stripIndent()
 
         when:
-        runTasksWithConfigurationCache('compileIr', 'publishConjurePublicationToTestRepoRepository')
+        runTasksWithConfigurationCache('publishConjurePublicationToTestRepoRepository')
 
         then:
         // check for just the distribution and no JAR files
         def groupDirectory = GROUP_ID.replaceAll('\\.', '/')
         fileExists( "build/maven/${groupDirectory}/${ARTIFACT_ID}/${VERSION}/${ARTIFACT_ID}-${VERSION}.conjure.json")
+    }
+
+    def 'publishes the file set on conjurePublish'() {
+        setup:
+        buildFile << """
+            apply plugin: 'com.palantir.conjure-publish'
+            group = '${GROUP_ID}'
+            version = '${VERSION}'
+
+            conjurePublish {
+                irFile = file('custom.conjure.json')
+            }
+
+            publishing {
+                repositories {
+                    maven {
+                        name 'testRepo'
+                        url "\${projectDir}/build/maven"
+                    }
+                }
+            }
+        """.stripIndent()
+        settingsFile << "rootProject.name = '${ARTIFACT_ID}'"
+        createFile('custom.conjure.json') << '{}'
+
+        when:
+        runTasksWithConfigurationCache('publishConjurePublicationToTestRepoRepository')
+
+        then:
+        def groupDirectory = GROUP_ID.replaceAll('\\.', '/')
+        file("build/maven/${groupDirectory}/${ARTIFACT_ID}/${VERSION}/${ARTIFACT_ID}-${VERSION}.conjure.json").text == '{}'
     }
 }
